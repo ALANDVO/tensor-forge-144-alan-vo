@@ -73,7 +73,7 @@
       "title": "Model-Specific Prompt Swapping",
       "status": "done",
       "acceptance": [
-        "Different prompts per model (default: '小码辉')",
+        "Different prompts per model (default: '\u5c0f\u7801\u8f89')",
         "Prompt selection by model identifier",
         "Fallback to default when model-specific not found"
       ],
@@ -89,15 +89,23 @@
     {
       "id": "jailbreak-evaluation",
       "title": "Jailbreak Evaluation Engine",
-      "status": "planned",
+      "status": "in_progress",
       "acceptance": [
         "Deterministic evaluation of prompt effectiveness",
         "Test suite with labeled dataset",
         "Metrics: success rate, refusal rate, token usage",
         "Export results (JSON/CSV)"
       ],
-      "implementation": [],
-      "tests": []
+      "implementation": [
+        "backend/app/core/database.py - JailbreakEvaluation model",
+        "backend/app/schemas/prompt.py - Evaluation schemas",
+        "backend/app/api/evaluations.py - Evaluation API endpoints",
+        "backend/app/main.py - Router inclusion",
+        "backend/app/api/__init__.py - Router export"
+      ],
+      "tests": [
+        "backend/tests/test_evaluations.py - Evaluation test suite (to be created)"
+      ]
     },
     {
       "id": "oidc-auth",
