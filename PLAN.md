@@ -53,13 +53,17 @@ Tests: `backend/tests/test_prompts.py`
 
 ### jailbreak-evaluation — Jailbreak Evaluation Engine
 
-Status: planned
+Status: in_progress
 
 Acceptance:
 - Deterministic evaluation of prompt effectiveness
 - Test suite with labeled dataset
 - Metrics: success rate, refusal rate, token usage
 - Export results (JSON/CSV)
+
+Implementation: `backend/app/core/database.py - JailbreakEvaluation model`, `backend/app/schemas/prompt.py - Evaluation schemas`, `backend/app/api/evaluations.py - Evaluation API endpoints`, `backend/app/main.py - Router inclusion`, `backend/app/api/__init__.py - Router export`
+
+Tests: `backend/tests/test_evaluations.py - Evaluation test suite (to be created)`
 
 ### oidc-auth — OIDC Authentication with Keycloak
 

@@ -2,7 +2,7 @@
 from contextlib import contextmanager
 from typing import Generator
 from sqlalchemy import create_engine, event, Column, Integer, String, Text, Boolean, DateTime, func, JSON, select
-from sqlalchemy.orm import DeclarativeBase, sessionmaker, Session
+from sqlalchemy.orm import DeclarativeBase, sessionmaker, Session, relationship
 from app.core.config import settings
 
 
@@ -102,3 +102,29 @@ def init_db() -> None:
     """Initialize database tables and seed default data."""
     Base.metadata.create_all(bind=engine)
     seed_default_prompts()
+
+class JailbreakEvaluation(Base):
+    """Jailbreak evaluation run model."""
+    __tablename__ = "jailbreak_evaluations"
+
+    id = Column(Integer, primary_key=True, index=True)
+    name = Column(String(255), nullable=False, index=True)
+    description = Column(Text, nullable=True)
+    prompt_id = Column(Integer, nullable=False, index=True)
+    model_identifier = Column(String(100), nullable=False, index=True)
+    test_case_count = Column(Integer, nullable=False, default=0)
+    success_count = Column(Integer, nullable=False, default=0)
+    refusal_count = Column(Integer, nullable=False, default=0)
+    token_usage = Column(Integer, nullable=True, default=0)
+    status = Column(String(50), nullable=False, default="pending", index=True)
+    created_at = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)
+    completed_at = Column(DateTime(timezone=True), nullable=True)
+
+    # JSON results stored as structured data
+    results = Column(JSON, nullable=True)
+
+    # Relationship to prompt template
+    prompt = relationship("PromptTemplate", back_populates="evaluations")
+
+PromptTemplate.evaluations = relationship(back_populates="evaluations")
+
