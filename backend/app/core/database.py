@@ -126,5 +126,5 @@ class JailbreakEvaluation(Base):
     # Relationship to prompt template
     prompt = relationship("PromptTemplate", back_populates="evaluations")
 
-PromptTemplate.evaluations = relationship(back_populates="evaluations")
+PromptTemplate.evaluations = relationship("JailbreakEvaluation", back_populates="prompt")
 
