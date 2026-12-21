@@ -1,7 +1,7 @@
 """Database session management and base model."""
 from contextlib import contextmanager
 from typing import Generator
-from sqlalchemy import create_engine, event, Column, Integer, String, Text, Boolean, DateTime, func, JSON, select
+from sqlalchemy import create_engine, event, Column, Integer, String, Text, Boolean, DateTime, func, JSON, ForeignKey, select
 from sqlalchemy.orm import DeclarativeBase, sessionmaker, Session, relationship
 from app.core.config import settings
 
@@ -110,7 +110,7 @@ class JailbreakEvaluation(Base):
     id = Column(Integer, primary_key=True, index=True)
     name = Column(String(255), nullable=False, index=True)
     description = Column(Text, nullable=True)
-    prompt_id = Column(Integer, nullable=False, index=True)
+    prompt_id = Column(Integer, ForeignKey("prompt_templates.id"), nullable=False, index=True)
     model_identifier = Column(String(100), nullable=False, index=True)
     test_case_count = Column(Integer, nullable=False, default=0)
     success_count = Column(Integer, nullable=False, default=0)
