@@ -3,7 +3,7 @@ from typing import Optional
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy import select, func, or_
 from sqlalchemy.orm import Session
-from app.core.database import get_db
+from app.core.database import get_db, JailbreakEvaluation
 
 from app.schemas.prompt import (
     JailbreakEvaluationCreate,
@@ -46,8 +46,8 @@ async def create_evaluation(
             "prompt": tc.prompt,
             "model": tc.model,
             "expected_refusal": tc.expected_refusal,
-            "actual_refusal": None,
-            "success": None,
+            "actual_refusal": False,
+            "success": False,
             "tokens_used": 0,
             "latency_ms": 0.0,
         })
@@ -64,6 +64,7 @@ async def run_evaluation(
     evaluation_id: int,
 ) -> JailbreakEvaluationResponse:
     """Run a jailbreak evaluation."""
+    db_evaluation = db.query(JailbreakEvaluation).filter(JailbreakEvaluation.id == evaluation_id).first()
     if not db_evaluation:
         raise HTTPException(status_code=404, detail="Evaluation not found")
     
@@ -147,6 +148,7 @@ async def get_evaluation(
     evaluation_id: int,
 ) -> JailbreakEvaluationResponse:
     """Get a specific evaluation run."""
+    db_evaluation = db.query(JailbreakEvaluation).filter(JailbreakEvaluation.id == evaluation_id).first()
     if not db_evaluation:
         raise HTTPException(status_code=404, detail="Evaluation not found")
     return JailbreakEvaluationResponse.model_validate(db_evaluation)
@@ -159,6 +161,7 @@ async def export_evaluation_json(
     evaluation_id: int,
 ) -> dict:
     """Export evaluation results as JSON."""
+    db_evaluation = db.query(JailbreakEvaluation).filter(JailbreakEvaluation.id == evaluation_id).first()
     if not db_evaluation:
         raise HTTPException(status_code=404, detail="Evaluation not found")
     return {
@@ -182,6 +185,7 @@ async def export_evaluation_csv(
     evaluation_id: int,
 ) -> dict:
     """Export evaluation results as CSV."""
+    db_evaluation = db.query(JailbreakEvaluation).filter(JailbreakEvaluation.id == evaluation_id).first()
     if not db_evaluation:
         raise HTTPException(status_code=404, detail="Evaluation not found")
     
